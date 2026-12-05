@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Kova demo
 
 Front-end-only demo of **Kova** for the BRUH-Enat Women's Tech Innovation Hackathon 2026
@@ -158,3 +159,6 @@ The full list, with each decision, is in `docs/team-changes.md`. In short:
   guide can be opened again from More); My reports lists her reports and drops a report once its case is closed;
   progress shown as a timeline; services in 8 more cities, and every service card shows how to reach it.
 - Store version is now 2, so an older saved demo state is replaced by a fresh seed on first load.
+=======
+# kova-gbv-reporting
+>>>>>>> e21d0c2831a1a7d533edca50a6a407427d6f2806
