@@ -1,95 +1,261 @@
-<<<<<<< HEAD
-# Kova demo
+# Kova
 
-Front-end-only demo of **Kova** for the BRUH-Enat Women's Tech Innovation Hackathon 2026
-(Track 01: Reporting GBV and Accessing Support). Three parts share one dummy data store in the browser:
+**A hidden app that helps a woman report abuse privately and get a reply from the right government office.**
 
-1. **Her App** (`#/app`): the survivor app in a phone frame, hidden inside a photo board app. The public app name is **Kova**; the help inside opens only with her code.
-2. **Partner Dashboard** (`#/dashboard`): where services receive and answer reports.
-3. **USSD Simulator** (`#/ussd`): a basic phone that dials `*777#`.
+Built by **Team Kova** for the **BRUH-Enat Women's Tech Innovation Hackathon 2026**,
+Track 1: Reporting GBV & Accessing Support. *Her Safety, Our Innovation: Building Safer Futures.*
 
-The **Launcher** (`#/`) opens each part, shows the demo script and the demo keys, and has **Reset demo**.
+| | |
+| --- | --- |
+| **Live demo** | https://zingy-macaron-7a1f05.netlify.app/ |
+| **Demo video** | https://drive.google.com/file/d/1QoOygIZ27L-WMBO25P2YBuBAwYJn-5mt/view?usp=sharing |
+| **Code** | https://github.com/saron03/kova-gbv-reporting |
 
-No backend, no real AI, no real SMS. **All cases, people and Addis Ababa services are fictional.** Real: 991, 7711, the EWLA office number, and the service listings outside Addis Ababa (real organizations from public reports, each linked to its source and marked "Check before you go"; no phone number is listed unless a source confirmed it).
+> **Demo mode, synthetic data only.** Every case, person and Addis Ababa service in this demo is fictional.
+> No real survivor information is used anywhere.
 
-## Run it
+---
+
+## Contents
+
+- [The problem](#the-problem)
+- [What Kova does](#what-kova-does)
+- [Try it in 3 minutes](#try-it-in-3-minutes)
+- [The three parts](#the-three-parts)
+- [Routing to the right government office](#routing-to-the-right-government-office)
+- [Safety and privacy](#safety-and-privacy)
+- [What works today, and what is simulated](#what-works-today-and-what-is-simulated)
+- [Run it locally](#run-it-locally)
+- [How it is built](#how-it-is-built)
+- [Project structure](#project-structure)
+- [Languages](#languages)
+- [Roadmap](#roadmap)
+- [Team](#team)
+- [Data and credits](#data-and-credits)
+
+---
+
+## The problem
+
+According to the Ethiopia Demographic and Health Survey (EDHS 2024-25), **24%** of women have experienced physical
+violence, **8%** sexual violence, and **58% told no one**.
+
+Help exists: the Police Child and Women Protection Units, hospital one-stop centres, the 7711 GBV helpline. But asking
+for it is risky when the person hurting her can check her phone. Kova is built for that woman: someone who needs help
+quietly, on a phone that may be watched.
+
+## What Kova does
+
+1. **Hidden in plain sight.** Kova looks like an ordinary photo board app. Only her own code opens the help inside.
+   Any other code just shows the photo board, with no error.
+2. **Report to the right office.** A few simple questions, and Kova suggests the right government office, with a
+   backup office if the first one does not open the report in time. She can always choose another office.
+3. **Get a reply.** The office answers inside the app, or calls her at a time she chose, with a safe word.
+   Women without a smartphone can use a USSD menu (simulated in the demo).
+
+## Try it in 3 minutes
+
+Open the [live demo](https://zingy-macaron-7a1f05.netlify.app/). Use two browser windows side by side.
+
+| Part | Address (add to the live link) | How to get in |
+| --- | --- | --- |
+| Survivor app | `/#/app` | First run: set your own 4-digit Kova code. Then long-press the photo board logo and type it |
+| Partner dashboard | `/#/dashboard` | Pick an office. Password: `demo` |
+| USSD simulator | `/#/ussd` | Dial `*777#` |
+
+1. Open the survivor app. Set a Kova code, long-press the logo, enter the code.
+2. Tap **Report abuse**: Physical, "Report it to the police", **Call me back**, any phone number. Send it.
+3. In a second window, open the dashboard as **Police CWPU** (password `demo`). Your report is at the top, with a
+   1-minute countdown.
+4. Leave it unopened. After 1 minute it moves to the **One-Stop Centre**, marked "Forwarded from…", with a line in the
+   access log.
+5. Sign in as the One-Stop Centre, open it, reply. Back in the app, read the reply in **My reports**.
+
+Also worth trying: **Services** (help centres in Addis Ababa and 8 more cities), **Chat** (type
+"My husband has been hitting me and I am very scared"), **SOS** (hold for 3 seconds), and **Exit** (the quick exit
+back to the photo board).
+
+## The three parts
+
+All three share one data store, so a report sent in one window appears in the other straight away.
+
+### 1. Survivor app (`#/app`)
+
+- **Cover app:** a photo board called Kova. A long-press on the logo opens a code pad; only her Kova code opens the help.
+- **First-run setup:** language, her Kova code (typed twice), emergency contacts picked from a demo phonebook, and a
+  short guide on how to open Kova.
+- **Home:** Report abuse, Find a service, Talk to Kova, My reports, the 7711 and 991 hotlines, and SOS.
+- **Report abuse:** consent screen → what happened (with "Are you in danger right now?" and "What do you need now?") →
+  optional photos → choose the office (with Kova's suggestion and the backup) → how to reach her (in the app only,
+  call me back with time and phone number, or don't contact me) → check and send. A one-time case tracking code is
+  shown once, with a warning to memorize it.
+- **My reports:** every report sent from this phone, with a timeline (sent, sent on to the backup, opened, replied)
+  and the office's replies. "Find a report with a code" works on a new phone.
+- **Find a service:** help centres by category and city, each with how to reach it. Listings outside Addis Ababa are
+  real organisations from public sources, marked "Check before you go".
+- **Talk to Kova:** a guide chat with fixed answers written by the team (no AI model). Danger words show 991 and 7711
+  first. When she says she is being hurt, it comforts her, says it is not her fault, shows her options and offers to
+  start a report.
+- **Learn:** short awareness cards, a red-flag check ("Tell us about your situation"), fact or myth, and a checklist to
+  get ready for a visit.
+- **SOS:** hold for 3 seconds to send a silent alert to her emergency contacts (simulated in the demo).
+- **Quick exit:** the Exit button, the Esc key, a 2-minute auto-lock and any reload all wipe the screen and go back to
+  the photo board.
+
+### 2. Partner dashboard (`#/dashboard`)
+
+Three fictional accounts, one for each government body. Password: `demo`.
+
+| Account | Body |
+| --- | --- |
+| Sample Police CWPU – Bole | Police Child and Women Protection Unit |
+| Sample One-Stop Centre – Hospital | Hospital-based one-stop centre |
+| Sample Women, Children and Social Affairs Office – Bole | Women, Children and Social Affairs Office |
+
+- Each office sees **only its own reports**.
+- **Inbox:** urgency, report type, area, time waiting, progress (sent / opened / replied / closed), channel and an
+  under-18 flag. Filters for urgency and progress, and search by code. New reports appear live, highlighted.
+- **Unopened reports** show a countdown to the move to the backup office; forwarded reports say where they came from.
+- **Case page:** how to reach her (following her choice; for call-backs: time, phone number and safe word, and a
+  "Log call" button), what she wrote, photos (each view is logged, with a SHA-256 check), status, messages, and a reply
+  box with a suggested first reply for that office, in Amharic and English.
+- **Access log:** every open, photo view, call and forward is recorded. There is **no export**.
+- Amharic by default, with an English switch. In Amharic, times use the Ethiopian clock.
+
+### 3. USSD simulator (`#/ussd`)
+
+A basic phone that dials `*777#`. It asks only for a safe time to call back, which phone, and a safe word. It never
+asks what happened, because USSD is not encrypted. The request appears on the One-Stop Centre dashboard.
+
+## Routing to the right government office
+
+The report suggests one office and explains why; she can always choose another. The rules (`src/routing.ts`):
+
+| Situation | Suggested office |
+| --- | --- |
+| She is under 18 | Women, Children and Social Affairs Office (child protection) first |
+| She is in danger now, or wants to report a crime | Police CWPU |
+| Sexual assault in the last 72 hours, or she needs medical care | One-Stop Centre |
+| She needs shelter or support, or a child is involved | Women, Children and Social Affairs Office |
+
+The next best office becomes the **backup**. If a report is not opened in time, it moves there once, with a line in
+the access log and a step in her timeline. The time limit is **1 minute in the demo** (24 hours in real use).
+
+## Safety and privacy
+
+- **The app hides itself.** From the outside it is a photo board. A wrong code shows the board, with no error.
+- **Nothing sensitive is kept on her phone.** Chats, the report draft, self-check answers and the one-time code live
+  in memory only and are wiped by Exit, Esc, the 2-minute auto-lock or a reload. The phone keeps only the setup
+  values (Kova code, emergency contacts, safe word) and the codes of reports sent from it.
+- **Only the office she chooses can open her report** (or the backup, if it is not opened in time). Every view is
+  logged, and nothing can be exported.
+- **Reports are deleted when her case is closed.**
+- **No name is needed.** A phone number is asked only if she wants a call back.
+- **Calls are on her terms:** she picks the time, and a safe word tells the caller she cannot talk.
+- **No AI model in the demo.** The guide chat uses fixed answers written by the team, with danger words checked first.
+  Real people answer every report.
+
+## What works today, and what is simulated
+
+| Works end to end in the live demo | Simulated in the demo | Not built yet |
+| --- | --- | --- |
+| Hidden app and Kova code | SOS alert (nothing is really sent) | A server, and encryption of each report |
+| Report with routing and backup forwarding | USSD (a simulator in the browser) | SMS gateway for SOS and call-backs |
+| Office inbox, replies, access log | Photos (sample images; no camera) | Afaan Oromo, Tigrinya, audio |
+| Her report timeline in My reports | Call-backs (logged; no real call) | An AI guide |
+| Amharic and English, offline single file | "Listen" button (audio coming) | Fingerprint or face unlock (optional, off by default) |
+
+## Run it locally
+
+Requires [Node.js](https://nodejs.org/) 18 or newer.
 
 ```bash
 npm install
-npm run dev        # development, http://localhost:5173
-npm run build      # makes dist/index.html: one file, works offline
-npm run preview    # serves dist/ at http://localhost:4173
+npm run dev        # development server at http://localhost:5173
+npm run build      # builds dist/index.html: one file, works offline
+npm run preview    # serves the build at http://localhost:4173
 ```
 
-`dist/index.html` is a single file (fonts, code and data inlined). Double-click it with Wi-Fi off: it works.
-For the live two-window demo, `npm run preview` (or any local static server) is the safest choice; it also works
-from `file://` in Chrome and Edge, where both windows share `localStorage`.
+`dist/index.html` is a single file with the fonts, code and data inside it. You can double-click it with Wi-Fi off
+and it works. For the two-window demo, `npm run preview` (or any static server) is the safest choice.
 
-## Demo keys
+**Deploy:** upload `dist/index.html` to any static host (the live demo uses Netlify). No server is needed.
 
-| What | Value |
+**Reset the demo:** clear the site's storage in the browser (DevTools → Application → Local storage → delete
+`kova-demo-v1`). The 13 sample cases come back on the next load.
+
+## How it is built
+
+- **Stack:** Vite, React 18, TypeScript, React Router (HashRouter). Front end only: no backend, no AI model, no real
+  SMS. Fonts are bundled, so it runs offline.
+- **Shared data store** (`src/store.ts`): one object in `localStorage` under `kova-demo-v1`
+  (`{ cases, auditLog, setup, version }`). Every write goes through `store.update(fn)`, which saves and tells other
+  windows through the `storage` event and a `BroadcastChannel`.
+- **Survivor app state** (`src/app/ctx.tsx`): everything sensitive stays in React memory only.
+- **Routing and forwarding** (`src/routing.ts`): `rank()` and `route()` pick the office and the backup;
+  `forwardOverdue()` runs every second in any open window and moves overdue reports once.
+- **Evidence** (`src/evidence.ts`): each photo is stored with the time added and a SHA-256 hash, checked again when an
+  office opens it.
+- **A real version would add:** a server that seals each report for its office (for example a libsodium sealed box),
+  an SMS gateway with a registered sender ID, and a USSD code from a telecom.
+
+## Project structure
+
+```
+src/
+  App.tsx              routes: launcher, survivor app, dashboard, USSD
+  Launcher.tsx         landing page with the three demo parts
+  store.ts             shared demo data store (localStorage + BroadcastChannel)
+  routing.ts           office suggestion, backup and forwarding timer
+  evidence.ts          sample photos and SHA-256 hashing
+  app/                 survivor app: cover, setup, home, report, my reports, services, chat, learn, SOS
+  dashboard/           partner dashboard: sign-in, inbox, case page, Amharic/English text
+  ussd/                USSD simulator
+  i18n/                survivor app text: am.ts (Amharic) and en.ts (English)
+  data/                demo data: offices and cases, services, chat answers
+  assets/              photo board pictures, guide video slot
+docs/
+  team-changes.md      list of changes the team agreed on
+  pitch/               pitch deck (.pptx and .pdf)
+```
+
+## Languages
+
+Amharic is the main language; English is one tap away on every screen of the survivor app and the dashboard.
+The Amharic text is a draft and is being checked by a native speaker. Afaan Oromo and Tigrinya are planned.
+
+## Roadmap
+
+- **Next 30 days:** native-speaker check of all Amharic text; a real server that seals each report.
+- **Next 3 months:** pilot in Addis Ababa with a Police CWPU, a one-stop centre and a Women, Children and Social
+  Affairs office, under an information-sharing agreement. First user tests with women, advocates and GBV workers,
+  using no real case data.
+- **Within a year:** SMS and USSD through a telecom, Afaan Oromo and Tigrinya, audio, and more regions.
+
+**How we will measure success:** time to first reply, share of reports opened before the backup timer, and referrals
+completed.
+
+## Team
+
+**Team Kova**
+
+| Name | Role |
 | --- | --- |
-| Kova code | set in setup (typed twice), e.g. `1234`. It is the only code: any other code goes back to the photo board, no error |
-| Seed case | `K7Q2 M8PX` (listed in My reports after setup; no PIN any more) |
-| USSD | `*777#` |
-| Dashboard password | `demo` |
+| Bezawit Girma | Software developer: built the app and dashboard |
+| Mekdelawit Andualem | AI developer: guide chat and its safety rules |
+| Saron Yitbareck | AI developer: guide chat and its safety rules |
+| Milka Yitbareck | AI developer: guide chat and its safety rules |
+| Melat Alamenew | Lawyer: checked referral paths, consent and legal steps |
 
-## Demo script
+## Data and credits
 
-1. **Cover app.** Open Her App: it shows the Kova photo board. Long-press the logo, type a wrong code: back to the board. Type her code: Kova opens (no tick key: it opens after 4 digits).
-2. **Find help.** Services → Medical (72-hour banner). Chat → tap "What are my options?", then type "ባለቤቴ ለረጅም ጊዜ ይመታኛል፤ በጣም ፈርቻለሁ" (or "My husband has been hitting me for a while and I am very scared"): Kova comforts her, says it is not her fault, shows 7711 and help centres, and offers to help her report. Tap **Okay** → **Start my report** (Physical is already ticked). A danger word ("ይገድለኛል") still shows the crisis card first.
-3. **Sealed report.** Report abuse → consent → Physical, need "Police" → the Police CWPU is suggested (she can choose another office; the One-Stop Centre is the backup) → "Call me back" → phone number → send → the case tracking code appears once, with a red "memorize this code" warning.
-4. **SOS.** Hold for 3 seconds → silent alert sent (simulated).
-5. **Dashboard + backup.** In a second window, sign in as the Police CWPU: the new case is at the top with her phone number and a 1-minute countdown. Leave it unopened: it moves to the One-Stop Centre inbox ("Forwarded from…", plus an access-log line), and her timeline shows "Sent on to…". Sign in as the One-Stop Centre, open it, reply.
-6. **Loop + USSD.** Back in Her App → My reports → the report is listed (her Kova code already protects the app) → open it: timeline and reply. Then USSD: dial `*777#` → 1 call me back → evening → this phone → safe word → done. It appears on the One-Stop Centre dashboard. Finish with Quick exit.
-
-First run of Her App starts with a 4-step setup: language; one Kova code typed twice; emergency contacts picked from a demo phonebook (sample names only); a guide page with the video on how to open Kova. **Reset demo** on the Launcher
-clears it and re-seeds the 13 sample cases.
-
-## Three government offices and routing
-
-The dashboard has exactly three fictional accounts, one per government body (password `demo`): **Police Child and
-Women Protection Unit (CWPU)**, **One-Stop Centre (hospital)**, **Women, Children and Social Affairs Office**. No NGO
-receives reports; EWLA and the others stay in the service directory and the chat only. The report suggests one office
-and she can choose another (`src/routing.ts`):
-
-- under 18 → Social Affairs (child protection) first
-- danger now, or a crime to report → CWPU
-- sexual assault in the last 72 hours, or medical need → One-Stop Centre
-- needs shelter or support, or it involves a child → Social Affairs
-
-The next best office is the backup. A report not opened within **1 minute in the demo** (24 hours in real use) moves
-there once, with a line in the access log and a step in her timeline. Each inbox shows urgency, type, area, time
-waiting, progress (sent / opened / replied / closed) and, on the case page, a reply box with that office's suggested
-first reply. If she allows a call back, she gives a phone number in the report and the office sees it. Demo numbers
-are fictional (+251 900 000 1xx).
-
-## How it works
-
-- `src/store.ts`: one object in `localStorage` under `kova-demo-v1` (`{cases, auditLog, setup, version}`). Every write
-  goes through `store.update(fn)`, which saves and notifies other windows with the `storage` event and a
-  `BroadcastChannel('kova-demo')`.
-- Her App keeps every secret (chat, report draft, self-check answers, checklist ticks, the one-time report code) in
-  React memory only (`src/app/ctx.tsx`). Quick exit, Esc, the 2-minute auto-lock and a reload all wipe it and show the
-  photo board. The only things Her App writes to storage are the setup values (Kova code, emergency contacts, safe word, the codes of reports sent from this phone) and the sent report. A real version would encrypt that list under the Kova code.
-- Data: `src/data/*.json` (copied from `docs/buildpack/data`). Text: `src/i18n/am.ts` and `src/i18n/en.ts`.
-- The "Your rights" Learn card is pitch-only and hidden: set `SHOW_RIGHTS` in `src/app/Learn.tsx` to show it with a
-  "Coming next" tag.
-
-## Before the pitch
-
-- Amharic text is a draft. Strings not taken from the designs are marked `// DRAFT` in `src/i18n/am.ts` (plus the
-  staff-name spellings in `src/app/MyReports.tsx`): have a native speaker check them.
-- Real encryption is not in the demo. Say in the pitch that the real version seals each report with the partner's
-  public key (libsodium sealed box).
-- Biometrics are pitch-only, not in the demo. Say: fingerprint or face unlock is an option she turns on herself, off
-  by default, and the Kova code always works. A code is safer than a fingerprint because an abuser can force her finger
-  or face onto the phone (for example while she sleeps), and a fingerprint prompt on a photo app gives the cover away.
-
-## Photo credits
-
-The photo board pictures come from Wikimedia Commons (500 px copies, bundled in `src/assets/board/`). None shows an
-identifiable face.
+- **All cases, people and Addis Ababa services are fictional.** Demo phone numbers are fictional (+251 900 000 1xx).
+- **Real:** the hotlines 7711 and 991, the EWLA office number, and the service listings outside Addis Ababa (real
+  organisations from public reports, each linked to its source and marked "Check before you go"; a phone number is
+  listed only when a source confirmed it).
+- **Fonts:** Lexend and Noto Sans Ethiopic in the app; Poppins and Inter in the pitch deck (all SIL Open Font License).
+- **Photo board pictures** come from Wikimedia Commons (500 px copies in `src/assets/board/`). None shows an
+  identifiable face.
 
 | Tile | Photo | Author | Licence |
 | --- | --- | --- | --- |
@@ -102,63 +268,4 @@ identifiable face.
 | Coffee corner | [Ethiopian coffee ceremony, jebena and finjan](https://commons.wikimedia.org/wiki/File:Ethiopian_coffee_ceremony_jebena_and_finjan.jpg) | Miraethiopia | CC BY-SA 4.0 |
 | Garden pots | [Flower pots at Rose Garden, Ooty](https://commons.wikimedia.org/wiki/File:Flower_pots_at_Rose_Garden,_Ooty.jpg) | Rangan Datta Wiki | CC BY-SA 4.0 |
 
-## Chat: when she says she is being hurt
-
-`disclosure` in `src/data/chatbot.json` (checked after the crisis words, before the other topics). Messages like
-"my husband is hitting me", "I am being abused", "I am very scared", "ይመታኛል", "ፈርቻለሁ" get one reply that:
-comforts her and says it is not her fault → "Now I can show you what you can do to move forward" → 7711, Sample Legal
-Aid, One-Stop Centre, counselling → "Shall we start a private report?" with **Okay** / **Not now** buttons. A typed yes
-("okay", "yes", "እሺ", "አዎ") opens the report flow with Physical pre-ticked if she mentioned being hit. The Amharic
-replies are a DRAFT.
-
-## Dashboard language and layout
-
-- **Language:** an **አማርኛ / English** switch sits on the sign-in page and in the dashboard header. **Amharic is the
-  default** (the brief said English-only; changed at the team's request). The choice is remembered in `localStorage`
-  (`kova-dash-lang`). Text: `src/dashboard/i18n.ts` (Amharic is a DRAFT). In Amharic, times use the Ethiopian clock
-  with the part of the day ("ጠዋት 4:02").
-- **Simplified:** the list has urgency and status filters and search by code, plus the live new-report highlight and
-  toast. Menu: Reports, Settings, Sign out (the guidelines assistant is not in the demo). Removed: assign, private note,
-  My cases, Directory, area and type filters, header stats. One fixed staff member per partner (the first in
-  `partners`) signs the access log.
-- **Case page:** clicking a report opens it as a full page with **Back to reports** (filters and search are kept).
-  At the top, **How to reach her** follows her contact choice:
-  - in the app: points to the reply box;
-  - call back: time window, number, safe word and the reminder "Never say the safe word yourself. If she says it, she can't talk…" (same
-    meaning as USSD and Her App setup), plus **Log call** with
-    Reached her / No answer / Not safe to talk, each added to the access log;
-  - don't contact me: says so, with no call option and no reply box.
-  Then her words (and evidence photos), status, messages and reply box, and the access log.
-- The suggested first reply is stored in both languages, so she reads it in her own language.
-
-## Report photos (evidence)
-
-An optional **Add photos** step comes after "What happened" (`#/app/report/photos`, `AddPhotos` in `src/app/Report.tsx`).
-
-- **Kova camera** and **Choose a photo** are in-app only and make placeholder images (`placeholderPhoto` in
-  `src/evidence.ts`). No real camera, gallery or file is ever opened. Up to 4 photos.
-- Each photo is stored with the time it was added and a SHA-256 hash of its bytes (Web Crypto, with a built-in JS
-  fallback). Photos stay in memory until she sends; then they go only into her report for the chosen service.
-- **Dashboard:** the report shows blurred thumbnails. Opening one shows the photo, time, source and full hash, re-checks
-  the hash, and writes "Viewed photo P1 by …" to the access log.
-- Emergency contacts get nothing about photos (the earlier "Evidence saved" notice was removed at the team's request).
-- The step's Amharic text is a DRAFT.
-
-## Team changes (December 2026)
-
-The full list, with each decision, is in `docs/team-changes.md`. In short:
-
-- **Wording, both languages:** "How we keep you safe" (ደህንነትሽን እንዴት እንጠብቃለን); "የይለፍ ቃል" for the Kova code;
-  "የድንገተኛ ጊዜ ተጠሪ" / Emergency contacts; "አድኑኝ (SOS)" in Amharic; "ተቋም" replaces "አገልግሎት" (one-stop and
-  counselling centre names keep "አገልግሎት ማዕከል"); "ግንዛቤ ማስጨበጫ" for Learn; "ስለ ሁኔታሽ ንገሪን" / Tell us about your
-  situation; "ለተቋማት ቅድመ-ዝግጅት" / Get ready for your visit; "ፎቶ አስገቢ"; typo fix "የለበሰችው".
-- **Removed:** the cover code, the reply PIN, the "money" report type (also from the seed cases), the "Evidence saved"
-  notice to contacts, the phone safety card, the tick key on code pads.
-- **Added:** language switch at the top of every Kova screen; Back goes to the previous page; guide page (put the
-  team's video in `src/assets/guide/` as one .mp4 or .webm file and rebuild; until then a placeholder shows, and the
-  guide can be opened again from More); My reports lists her reports and drops a report once its case is closed;
-  progress shown as a timeline; services in 8 more cities, and every service card shows how to reach it.
-- Store version is now 2, so an older saved demo state is replaced by a fresh seed on first load.
-=======
-# kova-gbv-reporting
->>>>>>> e21d0c2831a1a7d533edca50a6a407427d6f2806
+If you are in danger in Ethiopia, call **991** (police) or **7711** (GBV helpline).
