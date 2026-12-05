@@ -1,0 +1,162 @@
+{
+  "_note": "Scripted chatbot for the demo. No real AI. Matching order: 1) crisis keywords (always first, skip everything else), 2) intents by keyword, 3) fallback. Match case-insensitively; for Amharic, match if the message CONTAINS any keyword. Answers may only name services from services.json (cards = service ids). Before matching, strip phone numbers (any run of 6+ digits) and show the user that names and numbers are removed. Nothing is saved: keep the conversation in memory only and clear it on Quick Exit.",
+  "greeting": {
+    "am": "ሰላም፣ እኔ ኮቫ ነኝ። ሰው አይደለሁም፤ ግን ያሉሽን አማራጮች እንድታውቂ እረዳሻለሁ። ከታች ካሉት ጥያቄዎች አንዱን መምረጥ ወይም የራስሽን መጻፍ ትችያለሽ።",
+    "en": "Hi, I’m Kova. I’m not a person, but I can help you see your options. Pick a question below or write your own."
+  },
+  "suggestions": [
+    {"intent": "options", "am": "ምን አማራጮች አሉኝ?", "en": "What are my options?"},
+    {"intent": "is_this_abuse", "am": "የሚደርስብኝ ጥቃት ነው?", "en": "Is what’s happening to me abuse?"},
+    {"intent": "legal", "am": "ነፃ የሕግ እርዳታ የት አገኛለሁ?", "en": "Where can I get free legal help?"},
+    {"intent": "privacy", "am": "ይህ መተግበሪያ ሚስጥር ይጠብቃል?", "en": "Is this app private?"}
+  ],
+  "crisis": {
+    "keywords": {
+      "am": ["ይገድለኛል", "ሊገድለኝ", "ልሞት", "ራሴን ላጠፋ", "ራሴን መግደል", "ቢላ", "ሽጉጥ", "አሁን እየመታኝ", "አድኑኝ", "እዚህ ነው ያለው", "እየመጣ ነው"],
+      "en": ["kill me", "going to kill", "kill myself", "suicide", "want to die", "knife", "gun", "hitting me now", "hurting me now", "he is here", "he's here", "help me now", "coming for me"]
+    },
+    "response": {
+      "am": "አሁን ደህንነትሽ ይቅደም። ከቻልሽ አሁኑኑ ለ991 ደውዪ፣ ወይም አድኑኝ (SOS)ን ተጭነሽ ያዢ። የድንገተኛ ጊዜ ተጠሪዎችሽ ድምፅ አልባ መልዕክት ይደርሳቸዋል።",
+      "en": "Your safety comes first. If you can, call 991 now, or press and hold SOS. Your emergency contacts will get a silent message."
+    },
+    "actions": ["sos", "call_991", "call_7711"],
+    "_rule": "Show this immediately, in a red-bordered card, instead of any other answer. Do not ask questions. Do not continue the chat flow."
+  },
+  "disclosure": {
+    "_rule": "Added for the demo. Checked after crisis keywords and before intents (suggestion chips skip it). When she tells Kova she is being hurt or is scared: calm her, say it is not her fault, show what she can do, then offer to help her send a report. If her next message is a yes, take her into the report flow (Physical is pre-ticked when she mentioned being hit). Amharic is a DRAFT: have a native speaker check it.",
+    "keywords": {
+      "am": ["ይመታኛል", "ይደበድበኛል", "መታኝ", "ደበደበኝ", "ጥቃት እየደረሰብኝ", "ጥቃት ይደርስብኛል", "ይጎዳኛል", "ፈርቻለሁ", "ፈራሁ", "እፈራለሁ", "ያስፈራራኛል"],
+      "en": ["hitting me", "hits me", "hit me", "beats me", "beating me", "beat me", "slapped me", "punched me", "kicked me", "abused", "abusing me", "hurting me", "hurts me", "scared", "afraid", "frightened", "threatens me", "threatening me"]
+    },
+    "physical": {
+      "am": ["ይመታኛል", "ይደበድበኛል", "መታኝ", "ደበደበኝ"],
+      "en": ["hitting me", "hits me", "hit me", "beats me", "beating me", "beat me", "slapped me", "punched me", "kicked me"]
+    },
+    "comfort": {
+      "am": "ይህ ስለደረሰብሽ በጣም አዝናለሁ፤ ስለነገርሽኝም አመሰግናለሁ። መናገር ብርታት ይጠይቃል። እየሆነ ያለው ያንቺ ጥፋት አይደለም፤ ይህ አይገባሽም። ብቻሽን አይደለሽም። ቀስ ብለሽ ትንፋሽ ውሰጂ።",
+      "en": "I’m so sorry this is happening to you, and thank you for telling me. That takes courage. What is happening is not your fault, and you do not deserve it. You are not alone. Take a slow breath."
+    },
+    "next": {
+      "am": "አሁን ወደፊት ለመሄድ ምን ማድረግ እንደምትችዪ ላሳይሽ እችላለሁ፦",
+      "en": "Now I can show you what you can do to move forward:"
+    },
+    "cards": ["hotline-7711", "sample-legalaid", "sample-onestop", "sample-counselling"],
+    "offer": {
+      "am": "ከፈለግሽ፣ ሚስጥራዊ ሪፖርት (አቤቱታ) እንድትልኪ ደረጃ በደረጃ አብሬሽ እሄዳለሁ። እንጀምር?",
+      "en": "If you want, I can help you send a private report, step by step. Shall we start?"
+    },
+    "yes": {
+      "keywords": {"am": ["እሺ", "አዎ", "እንጀምር", "ጀምር", "ይሁን"], "en": ["okay", "ok", "yes", "yeah", "yep", "sure", "please", "let's", "lets", "start"]},
+      "label": {"am": "እሺ", "en": "Okay"},
+      "response": {
+        "am": "እሺ። አንድ በአንድ አብረን እንሄዳለን። ሪፖርቱ የሚላከው አንቺ አይተሽ ‹ላኪ›ን ስትጫኚ ብቻ ነው፤ በማንኛውም ጊዜ ማቆም ትችያለሽ።",
+        "en": "Okay. We’ll go one step at a time. Nothing is sent until you check it and tap Send, and you can stop at any time."
+      },
+      "button": {"am": "ሪፖርቴን ጀምሪ", "en": "Start my report"}
+    },
+    "no": {
+      "keywords": {"am": ["አይ", "አሁን አይደለም", "በኋላ", "አልፈልግም"], "en": ["no", "not now", "later", "not yet", "maybe later"]},
+      "label": {"am": "አሁን አይደለም", "en": "Not now"},
+      "response": {
+        "am": "ችግር የለም። መቼ እንደሆነ የምትወስኚው አንቺ ነሽ። ዝግጁ ስትሆኚ እዚህ ነኝ፤ 7711 ደግሞ ነፃ ነው።",
+        "en": "That’s okay. You decide when. I’m here whenever you’re ready, and 7711 is free to call."
+      }
+    }
+  },
+  "intents": [
+    {
+      "id": "greeting",
+      "keywords": {"am": ["ሰላም", "ጤና ይስጥልኝ", "እንደምን"], "en": ["hello", "hi", "hey", "good morning"]},
+      "answer": {"am": "ሰላም። እዚህ ነኝ። ምን ልርዳሽ?", "en": "Hello. I’m here. How can I help?"},
+      "cards": [], "actions": []
+    },
+    {
+      "id": "options",
+      "keywords": {"am": ["ይመታኛል", "ይደበድበኛል", "ምን ማድረግ", "አማራጭ", "ባለቤቴ", "ባሌ", "ጥቃት"], "en": ["hits me", "beats me", "hurts me", "what can i do", "options", "my husband", "my partner", "abuse"]},
+      "answer": {"am": "ይህ ያንቺ ጥፋት አይደለም። እነዚህ ነፃ አማራጮች አሉሽ፦ በ7711 ከሕግ ባለሙያ ጋር መነጋገር፣ በሚስጥር እርዳታ መጠየቅ፣ ወይም በአቅራቢያሽ ያለ ተቋም መፈለግ። የትኛውን መምረጥ እንዳለብሽ የምትወስኚው አንቺ ነሽ።", "en": "This is not your fault. You have these free options: talk to a lawyer on 7711, ask for help privately, or find a service near you. You decide what to do."},
+      "cards": ["hotline-7711", "sample-legalaid"], "actions": ["ask_for_help", "call_7711"]
+    },
+    {
+      "id": "is_this_abuse",
+      "keywords": {"am": ["ጥቃት ነው", "ደህና ነው", "ትክክል ነው", "የተለመደ"], "en": ["is this abuse", "is this okay", "is this normal", "is it abuse"]},
+      "answer": {"am": "መመታት፣ ማስፈራራት፣ ያለፍላጎትሽ ወሲብ መገደድ፣ ገንዘብሽን መቆጣጠር፣ ከቤተሰብ ማራቅ ወይም ስልክሽን መከታተል ሁሉም የጥቃት ዓይነቶች ናቸው። የ2 ደቂቃውን የግል ማጣሪያ መሞከር ትችያለሽ፤ መልሶችሽ አይቀመጡም።", "en": "Being hit, threatened, forced into sex, having your money controlled, being kept from family, or having your phone watched are all forms of abuse. You can try the 2-minute private self-check; your answers are not saved."},
+      "cards": [], "actions": ["open_selfcheck"]
+    },
+    {
+      "id": "legal",
+      "keywords": {"am": ["ሕግ", "ጠበቃ", "ፍርድ ቤት", "ፍቺ", "ክስ"], "en": ["legal", "lawyer", "court", "divorce", "sue", "law"]},
+      "answer": {"am": "ነፃ የሕግ ምክር ታገኚያለሽ። 7711 ነፃ ነው፤ የሕግ ባለሙያዎች ይመልሳሉ። በሚስጥር ሪፖርት ልከሽ የሕግ እርዳታ ማዕከል መልሶ እንዲያገኝሽ ማድረግም ትችያለሽ።", "en": "You can get free legal advice. 7711 is free and answered by lawyers. You can also send a private report so a legal aid centre contacts you."},
+      "cards": ["hotline-7711", "sample-legalaid", "ewla-office"], "actions": ["ask_for_help", "call_7711"]
+    },
+    {
+      "id": "medical_assault",
+      "keywords": {"am": ["ተደፈርኩ", "አስገድዶ", "ወሲባዊ ጥቃት", "ሆስፒታል", "ሕክምና", "እርግዝና"], "en": ["raped", "rape", "sexual assault", "forced me", "hospital", "medical", "pregnant"]},
+      "answer": {"am": "የደረሰብሽ ነገር ያንቺ ጥፋት አይደለም። ጥቃቱ ባለፉት 3 ቀናት ከሆነ በተቻለ ፍጥነት ወደ የተቀናጀ አገልግሎት ማዕከል ሂጂ፤ ቀደም ብሎ የሚሰጥ ሕክምና እርግዝናንና ኢንፌክሽንን መከላከል ይችላል። የሕክምና ማስረጃም ይሰጡሻል።", "en": "What happened is not your fault. If it was in the last 3 days, go to a one-stop centre as soon as you can. Early care can prevent pregnancy and infection, and they can give you a medical certificate."},
+      "cards": ["sample-onestop", "hotline-7711"], "actions": ["open_services_medical"]
+    },
+    {
+      "id": "shelter",
+      "keywords": {"am": ["መጠለያ", "የምሄድበት", "ከቤት", "ማደሪያ"], "en": ["shelter", "safe place", "nowhere to go", "leave home", "place to stay"]},
+      "answer": {"am": "ለሴቶችና ከልጆቻቸው ጋር ለሚመጡ እናቶች መጠለያዎች አሉ። ለደህንነትሽ ሲባል አድራሻቸው አይታይም፤ 7711 ወይም የተቀናጀ አገልግሎት ማዕከል ሊልኩሽ ይችላሉ።", "en": "There are shelters for women and mothers with children. For your safety their address is not shown; 7711 or a one-stop centre can refer you."},
+      "cards": ["sample-shelter", "hotline-7711"], "actions": ["call_7711", "ask_for_help"]
+    },
+    {
+      "id": "police",
+      "keywords": {"am": ["ፖሊስ", "ሪፖርት ማድረግ", "ክስ መመሥረት"], "en": ["police", "report to police", "file a case"]},
+      "answer": {"am": "ለፖሊስ ሪፖርት ማድረግ ወይም አለማድረግ ያንቺ ውሳኔ ነው። ለመሄድ ከወሰንሽ የሚያስፈልጉሽ ነገሮች ዝርዝር አለ፤ ከሕግ ባለሙያ ጋር አብረሽ መሄድም ትችያለሽ። በአደጋ ጊዜ 991 ደውዪ።", "en": "Whether you go to the police is your choice. If you decide to go, there is a checklist of what you need, and you can go with a legal aid worker. In an emergency, call 991."},
+      "cards": ["sample-policedesk", "sample-legalaid"], "actions": ["open_checklist", "ask_for_help"]
+    },
+    {
+      "id": "privacy",
+      "keywords": {"am": ["ሚስጥር", "ያያል", "ማን ያያል", "ይቀመጣል", "ደህንነቱ"], "en": ["private", "who can see", "safe to use", "saved", "secret", "track"]},
+      "answer": {"am": "ይህ ውይይት አይቀመጥም፤ ስሞችና ቁጥሮችም ይወገዳሉ። ሪፖርት ስትልኪ የመረጥሽው ተቋም ብቻ ሊከፍተው ይችላል። በማንኛውም ጊዜ ‹ውጪ›ን ስትጫኚ ወደ ፎቶ ቦርዱ ትመለሻለሽ።", "en": "This chat is not saved, and names and numbers are removed. When you send a report, only the service you choose can open it. Tap Exit at any time to go back to the photo board."},
+      "cards": [], "actions": []
+    },
+    {
+      "id": "children",
+      "keywords": {"am": ["ልጆቼ", "ልጄ", "ልጆች"], "en": ["my children", "my child", "kids", "my baby"]},
+      "answer": {"am": "ልጆችሽንም የሚያካትቱ ተቋማት አሉ፤ ከልጆቻቸው ጋር እናቶችን የሚቀበሉ መጠለያዎችን ጨምሮ።", "en": "There are services that include your children too, including shelters that take mothers with their children."},
+      "cards": ["sample-shelter", "sample-onestop"], "actions": ["open_services_children"]
+    },
+    {
+      "id": "money",
+      "keywords": {"am": ["ገንዘብ", "ሥራ", "ገቢ", "ብር የለኝም"], "en": ["money", "no income", "job", "can't afford", "cannot afford"]},
+      "answer": {"am": "በኮቫ ያሉ ተቋማት ነፃ ናቸው። ቁጠባ፣ የሥራ ሥልጠናና አነስተኛ ብድር የሚሰጡ የሴቶች ቡድኖችም አሉ።", "en": "The services in Kova are free. There are also women’s groups that offer savings, job training and small loans."},
+      "cards": ["sample-savings"], "actions": ["open_services_money"]
+    },
+    {
+      "id": "online",
+      "keywords": {"am": ["ፎቶ", "ኢንተርኔት", "ፌስቡክ", "ቴሌግራም", "ቲክቶክ"], "en": ["photo", "photos", "online", "facebook", "telegram", "tiktok", "posted"]},
+      "answer": {"am": "የግል ፎቶሽን ማጋራት ወይም ማስፈራራት ጥቃት ነው። ማስረጃውን (ስክሪንሾት) አስቀምጪ፣ ልጥፉን ለመድረኩ ሪፖርት አድርጊ፣ እና ነፃ የሕግ ምክር ለማግኘት 7711 ደውዪ።", "en": "Sharing or threatening to share your private photos is abuse. Keep screenshots as evidence, report the post to the platform, and call 7711 for free legal advice."},
+      "cards": ["hotline-7711"], "actions": ["call_7711"]
+    },
+    {
+      "id": "counselling",
+      "keywords": {"am": ["አዝናለሁ", "ፈራሁ", "ብቸኝነት", "ጭንቀት", "እንቅልፍ"], "en": ["sad", "scared", "alone", "anxious", "can't sleep", "cannot sleep", "afraid"]},
+      "answer": {"am": "እንዲህ መሰማቱ የተለመደ ነው፤ ብቻሽን አይደለሽም። ከአማካሪ ጋር በነፃ መነጋገር ትችያለሽ።", "en": "It’s normal to feel this way, and you are not alone. You can talk to a counsellor for free."},
+      "cards": ["sample-counselling", "hotline-7711"], "actions": ["open_services_counselling"]
+    },
+    {
+      "id": "under18",
+      "keywords": {"am": ["ተማሪ ነኝ", "ዕድሜዬ", "ልጅ ነኝ"], "en": ["i am 15", "i am 16", "i am 17", "i'm 16", "i'm 17", "under 18", "student", "school"]},
+      "answer": {"am": "እርዳታ ይገባሻል፣ እና አሁንም ማግኘት ትችያለሽ። ሪፖርት ስትልኪ ከ18 ዓመት በታች መሆንሽን ከመረጥሽ የሕፃናት ጥበቃ ተቋምም ይጨመራል።", "en": "You deserve help, and you can get it now. When you send a report, choose under 18 and child protection is added too."},
+      "cards": ["sample-socialaffairs", "hotline-7711"], "actions": ["ask_for_help"]
+    }
+  ],
+  "fallback": {
+    "am": "ይቅርታ፣ ይህን በደንብ አልገባኝም። ከታች ካሉት ጥያቄዎች አንዱን ምረጪ፣ ወይም ከሰው ጋር ለመነጋገር ‹እርዳታ ጠይቂ›ን ተጫኚ።",
+    "en": "Sorry, I didn’t quite understand. Pick one of the questions below, or tap Ask for help to reach a person."
+  },
+  "actionLabels": {
+    "ask_for_help": {"am": "ጥቃት ሪፖርት አድርጊ", "en": "Report abuse", "to": "/app/report/consent"},
+    "call_7711": {"am": "7711 ደውዪ", "en": "Call 7711", "to": "tel:7711"},
+    "call_991": {"am": "991 ደውዪ", "en": "Call 991", "to": "tel:991"},
+    "sos": {"am": "አድኑኝ (SOS)", "en": "SOS", "to": "/app/sos"},
+    "open_selfcheck": {"am": "ማጣሪያውን ጀምሪ", "en": "Start the self-check", "to": "/app/learn/selfcheck"},
+    "open_checklist": {"am": "የቅድመ-ዝግጅት ዝርዝር", "en": "Visit checklist", "to": "/app/learn/checklist"},
+    "open_services_medical": {"am": "የሕክምና ተቋማት", "en": "Medical services", "to": "/app/services?cat=medical"},
+    "open_services_children": {"am": "ለልጆች", "en": "Services for children", "to": "/app/services?cat=children"},
+    "open_services_money": {"am": "የገንዘብ ድጋፍ", "en": "Money support", "to": "/app/services?cat=money"},
+    "open_services_counselling": {"am": "የምክር ተቋም", "en": "Counselling", "to": "/app/services?cat=counselling"}
+  }
+}

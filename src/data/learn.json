@@ -1,0 +1,92 @@
+{
+  "_note": "Content for Learn, the self-check and the visit checklist. Amharic is a draft: a native speaker, a counsellor (self-check) and EWLA (checklist, rights) must review it before real use. Every Learn card ends with the 'You can ask for help' button.",
+  "selfcheck": {
+    "intro": {"am": "ጥቂት ጥያቄዎች ስለሚያደርግሽ ሰው። መልሶችሽ አይቀመጡም፤ ማንኛውንም ጥያቄ መዝለል ትችያለሽ።", "en": "A few questions about how someone treats you. Your answers are never saved, and you can skip any question."},
+    "disclaimer": {"am": "ይህ የሕክምና ወይም የሕግ ውሳኔ አይደለም። ሁኔታሽን የምታውቂው አንቺ ነሽ።", "en": "This is not a medical or legal diagnosis. You know your situation best."},
+    "answers": [{"id": "yes", "am": "አዎ", "en": "Yes"}, {"id": "sometimes", "am": "አንዳንድ ጊዜ", "en": "Sometimes"}, {"id": "no", "am": "አይ", "en": "No"}],
+    "skip": {"am": "መመለስ አልፈልግም", "en": "I’d rather not answer"},
+    "questions": [
+      {"id": "q1", "sign": "physical", "am": "የሚመታሽ፣ የሚገፋሽ ወይም የሚጎዳሽ ሰው አለ?", "en": "Does anyone hit, push or hurt you?"},
+      {"id": "q2", "sign": "threats", "danger": true, "am": "አንቺን፣ ልጆችሽን ወይም ቤተሰብሽን እንደሚጎዳ የሚያስፈራራሽ ሰው አለ?", "en": "Does anyone threaten to hurt you, your children or your family?"},
+      {"id": "q3", "sign": "sexual", "assault": true, "am": "የማትፈልጊውን ወሲባዊ ድርጊት እንድትፈጽሚ የሚያስገድድሽ ወይም የሚጫንሽ ሰው አለ?", "en": "Does anyone force or pressure you into sexual acts you don’t want?"},
+      {"id": "q4", "sign": "money", "am": "ገንዘብሽን የሚቆጣጠር ወይም እንዳትሠሪ የሚከለክልሽ ሰው አለ?", "en": "Does anyone control your money or stop you working?"},
+      {"id": "q5", "sign": "isolation", "am": "ቤተሰብሽን ወይም ጓደኞችሽን እንዳታዪ የሚከለክልሽ ሰው አለ?", "en": "Does anyone stop you seeing family or friends?"},
+      {"id": "q6", "sign": "watching", "am": "ስልክሽን የሚፈትሽ ወይም የት እንደምትሄጂ የሚከታተል ሰው አለ?", "en": "Does anyone check your phone or track where you go?"},
+      {"id": "q7", "sign": "insults", "am": "ብዙ ጊዜ የሚሰድብሽ ወይም የሚያሸማቅቅሽ ሰው አለ?", "en": "Does anyone often insult or shame you?"},
+      {"id": "q8", "sign": "online", "am": "የግል ፎቶሽን ያጋራ ወይም እንደሚያጋራ ያስፈራራሽ ሰው አለ?", "en": "Has anyone shared, or threatened to share, private photos of you?"},
+      {"id": "q9", "sign": "fear", "danger": true, "am": "ቤት ውስጥ ትፈሪያለሽ?", "en": "Do you feel afraid at home?"}
+    ],
+    "signLabels": {
+      "physical": {"am": "አካላዊ ጉዳት", "en": "Physical harm"}, "threats": {"am": "ማስፈራራት", "en": "Threats"}, "sexual": {"am": "ወሲባዊ ጫና", "en": "Sexual pressure"},
+      "money": {"am": "ገንዘብ መቆጣጠር", "en": "Control of money"}, "isolation": {"am": "ከሰዎች ማራቅ", "en": "Being cut off from people"}, "watching": {"am": "መከታተል", "en": "Being watched"},
+      "insults": {"am": "ስድብና ማሸማቀቅ", "en": "Insults and shame"}, "online": {"am": "የፎቶ ማስፈራራት", "en": "Photo threats"}, "fear": {"am": "ፍርሃት", "en": "Fear at home"}
+    },
+    "results": {
+      "_rules": "A sign counts if the answer is yes or sometimes. Pick the result in this order: 'danger' if q2 or q9 counts; else 'some' if any sign counts; else 'none'. If q3 counts, also show the assault72 banner and put sample-onestop first.",
+      "danger": {
+        "title": {"am": "ደህንነትሽ ይቅደም", "en": "Your safety comes first"},
+        "body": {"am": "የገለጽሽው ጥቃት ነው፣ እና አደጋ ላይ ልትሆኚ ትችያለሽ። ያንቺ ጥፋት አይደለም። አሁን ደህንነት ካልተሰማሽ አድኑኝ (SOS)ን ተጭነሽ ያዢ ወይም 991 ደውዪ።", "en": "What you described is abuse, and you may be in danger. It is not your fault. If you feel unsafe right now, press and hold SOS or call 991."},
+        "first": ["sos", "call_991"], "services": ["hotline-7711", "sample-onestop", "sample-shelter"]
+      },
+      "some": {
+        "title": {"am": "ስለነገርሽን እናመሰግናለን", "en": "Thank you for telling us"},
+        "body": {"am": "የገለጽሽው ጥቃት ነው። ያንቺ ጥፋት አይደለም፤ ብቻሽንም አይደለሽም። እርዳታው ነፃ ነው።", "en": "What you described is abuse. It is not your fault, and you are not alone. Help is free."},
+        "services": ["hotline-7711", "sample-onestop", "sample-counselling"]
+      },
+      "none": {
+        "title": {"am": "ስለሞከርሽው እናመሰግናለን", "en": "Thanks for checking"},
+        "body": {"am": "ከመልሶችሽ ምንም የጥቃት ምልክት አላየንም። ሁኔታው ከተለወጠ ወይም ጥያቄ ካለሽ ኮቫ እዚህ ነው።", "en": "We didn’t see signs of abuse in your answers. If anything changes, or you have questions, Kova is here."},
+        "services": ["hotline-7711"]
+      },
+      "assault72": {"am": "ባለፉት 3 ቀናት ወሲባዊ ጥቃት ደርሶብሽ ከሆነ መጀመሪያ ወደ የተቀናጀ አገልግሎት ማዕከል ሂጂ።", "en": "If a sexual assault happened in the last 3 days, go to a one-stop centre first."},
+      "notSaved": {"am": "መልሶችሽ አልተቀመጡም።", "en": "Your answers were not saved."}
+    }
+  },
+  "checklist": {
+    "title": {"am": "ለተቋማት ቅድመ-ዝግጅት", "en": "Get ready for your visit"},
+    "intro": {"am": "ያለሽን ምልክት አድርጊ። ምንም አይቀመጥም።", "en": "Tick what you have. Nothing is saved."},
+    "sections": [
+      {"title": {"am": "ከመሄድሽ በፊት", "en": "Before you go"}, "items": [
+        {"am": "የሕክምና ማስረጃ", "en": "Medical certificate", "detail": {"am": "ጉዳት ከደረሰብሽ መጀመሪያ ወደ ክሊኒክ ወይም የተቀናጀ አገልግሎት ማዕከል ሄደሽ የሕክምና ማስረጃ ጠይቂ", "en": "If you were hurt or assaulted, go to a clinic or one-stop centre first and ask for a medical certificate"}},
+        {"am": "የሆነውን ጻፊ", "en": "Write down what happened", "detail": {"am": "ቀኑን፣ ቦታውንና የሆነውን በራስሽ ቃላት ጻፊ", "en": "The dates, places and what happened, in your own words"}},
+        {"am": "ያዩ ወይም የሰሙ ሰዎች", "en": "People who saw or heard", "detail": {"am": "የሆነውን ያየ ወይም የሰማ ሰው ካለ ስማቸውን ያዢ", "en": "Names of anyone who saw or heard something"}},
+        {"am": "ማስረጃዎች", "en": "Evidence", "detail": {"am": "የጉዳት ፎቶዎች፣ የደረሱሽ መልዕክቶች ወይም ዛቻዎች", "en": "Photos of injuries, and messages or threats you received"}},
+        {"am": "መታወቂያ ካለሽ", "en": "ID, if you have one", "detail": {"am": "የቀበሌ ወይም ሌላ መታወቂያ ካለሽ ይዘሽ ሂጂ", "en": "Your kebele or other ID card"}}
+      ]},
+      {"title": {"am": "ተቋማት ስትደርሺ", "en": "When you get there"}, "items": [
+        {"am": "የምታምኚው ሰው ይዘሽ ሂጂ", "en": "Bring someone you trust", "detail": {"am": "አብሮሽ የሚሄድ የምታምኚው ሰው መውሰድ ትችያለሽ", "en": "You can bring someone you trust with you"}},
+        {"am": "የጉዳይ ቁጥር ጠይቂ", "en": "Ask for a case or file number", "detail": {"am": "ተቋሙ የሚሰጥሽን የጉዳይ ወይም የፋይል ቁጥር ጠይቀሽ ያዢው", "en": "Ask the service for your case or file number and keep it"}},
+        {"am": "ነፃ የሕግ እርዳታ", "en": "Free legal help", "detail": {"am": "ወደ 7711 ደውዪ፣ ወይም የሴቶች ሕግ ባለሙያዎች ማኅበር አብሮሽ እንዲሄድ ጠይቂ", "en": "Call 7711, or ask EWLA to go with you"}}
+      ]}
+    ]
+  },
+  "cards": [
+    {"id": "what_is_gbv", "title": {"am": "ጾታዊ ጥቃት ምንድን ነው?", "en": "What is gender-based violence?"},
+     "points": [
+       {"am": "በሴትነትሽ ምክንያት የሚደርስብሽ ማንኛውም ጉዳት ነው፤ በባል፣ በቤተሰብ፣ በአሠሪ ወይም በማያውቁት ሰው ሊሆን ይችላል።", "en": "Any harm done to you because you are a woman, by a husband, family member, employer or a stranger."},
+       {"am": "አካላዊ፦ መምታት፣ መግፋት፣ ማቃጠል።", "en": "Physical: hitting, pushing, burning."},
+       {"am": "ወሲባዊ፦ ያለፍላጎትሽ የሚደረግ ማንኛውም ወሲባዊ ድርጊት፤ በትዳር ውስጥም ቢሆን።", "en": "Sexual: any sexual act you did not agree to, including inside marriage."},
+       {"am": "ስሜታዊ፦ ማስፈራራት፣ መሳደብ፣ ከሰዎች ማራቅ።", "en": "Emotional: threats, insults, cutting you off from people."},
+       {"am": "ኢኮኖሚያዊ፦ ገንዘብሽን መቆጣጠር ወይም እንዳትሠሪ መከልከል።", "en": "Economic: controlling your money or stopping you from working."},
+       {"am": "በኢንተርኔት፦ የግል ፎቶ ማጋራት ወይም በመልዕክት ማስፈራራት።", "en": "Online: sharing private photos or threatening you by message."}
+     ]},
+    {"id": "myths", "title": {"am": "እውነት ወይስ አፈ ታሪክ", "en": "Myths and facts"},
+     "pairs": [
+       {"myth": {"am": "«የቤት ጉዳይ ነው፤ ማንም ጣልቃ መግባት የለበትም።»", "en": "“It’s a family matter; nobody should interfere.”"}, "fact": {"am": "ጥቃት የቤት ጉዳይ ብቻ አይደለም፤ እርዳታ መጠየቅ መብትሽ ነው።", "en": "Violence is not just a family matter. Asking for help is your right."}},
+       {"myth": {"am": "«የለበሰችው ወይም የሄደችበት ቦታ ነው ያመጣው።»", "en": "“Her clothes or where she went caused it.”"}, "fact": {"am": "ጥፋቱ ሁልጊዜ የጥቃት አድራሹ ነው፤ ያንቺ አይደለም።", "en": "The fault is always with the person who harms, never with you."}},
+       {"myth": {"am": "«ካልተመታሽ ጥቃት አይደለም።»", "en": "“If he doesn’t hit you, it isn’t abuse.”"}, "fact": {"am": "ማስፈራራት፣ መቆጣጠርና ስድብም ጥቃት ናቸው።", "en": "Threats, control and insults are abuse too."}},
+       {"myth": {"am": "«እርዳታ ብጠይቅ ሁሉም ሰው ያውቃል።»", "en": "“If I ask for help, everyone will know.”"}, "fact": {"am": "በኮቫ ሪፖርትሽን የሚያየው የመረጥሽው ተቋም ብቻ ነው።", "en": "In Kova, only the service you choose sees your report."}}
+     ]},
+    {"id": "rights", "pitchOnly": true, "title": {"am": "መብቶችሽ", "en": "Your rights"},
+     "_verify": "Article summaries are short paraphrases. Check each against the official Amharic text of the FDRE Constitution and with EWLA before showing them as fact.",
+     "points": [
+       {"am": "አንቀጽ 14፦ የሕይወት፣ የአካል ደህንነትና የነፃነት መብት።", "en": "Article 14: the right to life, security of the person and liberty."},
+       {"am": "አንቀጽ 16፦ በአካል ላይ ከሚደርስ ጉዳት የመጠበቅ መብት።", "en": "Article 16: the right to protection against bodily harm."},
+       {"am": "አንቀጽ 18፦ ከጭካኔና ኢሰብዓዊ አያያዝ የመጠበቅ መብት።", "en": "Article 18: protection from cruel and inhuman treatment."},
+       {"am": "አንቀጽ 25፦ የእኩልነት መብት።", "en": "Article 25: the right to equality."},
+       {"am": "አንቀጽ 26፦ የግላዊነት መብት።", "en": "Article 26: the right to privacy."},
+       {"am": "አንቀጽ 34፦ ጋብቻ የሚፈጸመው በተጋቢዎቹ ነፃና ሙሉ ፈቃድ ብቻ ነው።", "en": "Article 34: marriage only with the free and full consent of both spouses."},
+       {"am": "አንቀጽ 35(4)፦ ሴቶችን ከሚጎዱ ጎጂ ልማዳዊ ድርጊቶች የመጠበቅ የመንግሥት ግዴታ።", "en": "Article 35(4): the state must protect women from harmful customs."}
+     ]}
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "_note": "USSD menu for the simulator. Dial *777# (placeholder short code for the demo). By design USSD never asks what happened: only a safe time, which phone and an optional safe word. A finished call-back request is written to the shared demo store as a new case for the One-Stop Centre (channel 'ussd'), so it appears live on the partner dashboard. Nothing is sent by SMS. Menu language: Amharic by default; the first screen offers 9 to switch language.",
+  "code": "*777#",
+  "limits": "Keep every screen under 160 characters in English. Amharic takes more space per character; check the real limit with the USSD provider.",
+  "start": "main",
+  "screens": {
+    "main": {
+      "am": "እንኳን ደህና መጡ። ይምረጡ፦\n1 መልሰው ይደውሉልኝ\n2 አገልግሎት ፈልግ\n3 የአደጋ ጊዜ ቁጥሮች\n9 English\n0 ውጣ",
+      "en": "Welcome. Reply:\n1 Call me back\n2 Find a service\n3 Emergency numbers\n9 አማርኛ\n0 Exit",
+      "options": {"1": "cb_time", "2": "svc_cat", "3": "emergency", "9": "@toggle_language", "0": "@end"}
+    },
+    "cb_time": {
+      "am": "መቼ ቢደውሉ ይሻላል?\n1 ጠዋት\n2 ከሰዓት\n3 ማታ\n0 ተመለስ",
+      "en": "When is it safe to call you?\n1 Morning\n2 Afternoon\n3 Evening\n0 Back",
+      "options": {"1": "cb_phone", "2": "cb_phone", "3": "cb_phone", "0": "main"},
+      "store": "callbackTime", "values": {"1": "morning", "2": "afternoon", "3": "evening"}
+    },
+    "cb_phone": {
+      "am": "በየትኛው ስልክ እንደውል?\n1 በዚህ ስልክ\n2 ሌላ ቁጥር\n0 ተመለስ",
+      "en": "Which phone should we call?\n1 This phone\n2 Another number\n0 Back",
+      "options": {"1": "cb_safeword", "2": "cb_number", "0": "cb_time"}
+    },
+    "cb_number": {
+      "am": "ቁጥሩን ያስገቡ (ለምሳሌ 09xxxxxxxx)",
+      "en": "Enter the number (for example 09xxxxxxxx)",
+      "input": "phone", "next": "cb_safeword"
+    },
+    "cb_safeword": {
+      "am": "የሚስጥር ቃል ይምረጡ። መናገር ካልቻሉ ቃሉን ይበሉ፣ ጥሪውን እንዘጋለን።\nአንድ ቃል ይላኩ ወይም 0 ይዝለሉ",
+      "en": "Choose a safe word. If you can't talk, say it and we will end the call.\nReply one word, or 0 to skip",
+      "input": "safeWord", "next": "cb_done"
+    },
+    "cb_done": {
+      "am": "ተጠናቋል። የሰለጠነ አማካሪ {time} ይደውልልዎታል። ኮድ፦ {code}። በኤስኤምኤስ ምንም አይላክም።\n0 ውጣ",
+      "en": "Done. A trained counsellor will call you in the {time}. Code: {code}. Nothing is sent by SMS.\n0 Exit",
+      "timeWords": {"morning": {"am": "ጠዋት", "en": "morning"}, "afternoon": {"am": "ከሰዓት", "en": "afternoon"}, "evening": {"am": "ማታ", "en": "evening"}},
+      "action": "@create_callback_case", "options": {"0": "@end"}
+    },
+    "svc_cat": {
+      "am": "አገልግሎት ይምረጡ፦\n1 ሕክምና\n2 የሕግ እርዳታ\n3 የምክር አገልግሎት\n4 መጠለያ\n0 ተመለስ",
+      "en": "Find a service:\n1 Medical care\n2 Legal help\n3 Counselling\n4 Shelter\n0 Back",
+      "options": {"1": "svc_medical", "2": "svc_legal", "3": "svc_counselling", "4": "svc_shelter", "0": "main"}
+    },
+    "svc_medical": {
+      "am": "ናሙና የተቀናጀ አገልግሎት ማዕከል፣ ቦሌ። ነፃ፣ 24 ሰዓት ክፍት። ምንም ይዘው መምጣት አያስፈልግም።\n1 ድገም\n0 ውጣ",
+      "en": "Sample One-Stop Centre, Bole. Free, open 24 h. Bring nothing.\n1 Repeat\n0 Exit",
+      "options": {"1": "svc_medical", "0": "@end"}
+    },
+    "svc_legal": {
+      "am": "7711 ነፃ የሕግ ምክር። ወይም ናሙና የሕግ እርዳታ ማዕከል፣ ቦሌ፣ ሰኞ–ቅዳሜ።\n1 ድገም\n0 ውጣ",
+      "en": "7711 free legal advice. Or Sample Legal Aid Centre, Bole, Mon–Sat.\n1 Repeat\n0 Exit",
+      "options": {"1": "svc_legal", "0": "@end"}
+    },
+    "svc_counselling": {
+      "am": "ናሙና የምክር አገልግሎት ማዕከል፣ የካ። ነፃ፣ ሰኞ–ዓርብ።\n1 ድገም\n0 ውጣ",
+      "en": "Sample Counselling Centre, Yeka. Free, Mon–Fri.\n1 Repeat\n0 Exit",
+      "options": {"1": "svc_counselling", "0": "@end"}
+    },
+    "svc_shelter": {
+      "am": "ለደህንነት ሲባል የመጠለያ አድራሻ አይታይም። ለሪፈራል 7711 ይደውሉ።\n1 ድገም\n0 ውጣ",
+      "en": "For safety, shelter addresses are not shown. Call 7711 for a referral.\n1 Repeat\n0 Exit",
+      "options": {"1": "svc_shelter", "0": "@end"}
+    },
+    "emergency": {
+      "am": "ፖሊስ፦ 991\nየጾታዊ ጥቃት መስመር፦ 7711 (ነፃ)\n0 ውጣ",
+      "en": "Police: 991\nGBV helpline: 7711 (free)\n0 Exit",
+      "options": {"0": "@end"}
+    }
+  },
+  "end": {"am": "ደህና ይሁኑ።", "en": "Take care."},
+  "invalid": {"am": "ትክክል ያልሆነ ምርጫ። እንደገና ይሞክሩ።", "en": "Invalid choice. Please try again."},
+  "wrongCode": {"am": "ያልታወቀ ኮድ", "en": "Unknown code"}
+}

@@ -1,0 +1,46 @@
+{
+  "_note": "ALL FICTIONAL. Seed data for the partner dashboard. 'receivedMinutesAgo' is relative to when the demo is reset, so the list always looks fresh. Survivor words are placeholders on purpose: never write a realistic story about a real person.",
+  "demoKeys": {
+    "kovaCode": "1234",
+    "coverCode": "0000",
+    "seedCaseCode": "K7Q2M8PX",
+    "seedCasePin": "4821",
+    "ussdCode": "*777#",
+    "partnerPassword": "demo"
+  },
+  "partners": [
+    {"id": "legalaid", "serviceId": "sample-legalaid", "name": {"am": "ናሙና የሕግ እርዳታ ማዕከል", "en": "Sample Legal Aid Centre"}, "staff": ["Hana", "Meron"]},
+    {"id": "onestop", "serviceId": "sample-onestop", "name": {"am": "ናሙና የተቀናጀ አገልግሎት ማዕከል", "en": "Sample One-Stop Centre"}, "staff": ["Sara", "Tigist"]},
+    {"id": "policedesk", "serviceId": "sample-policedesk", "name": {"am": "ናሙና የሴቶችና ሕፃናት ፖሊስ ዴስክ", "en": "Sample Women & Children Police Desk"}, "staff": ["Officer Almaz", "Officer Rahel"]}
+  ],
+  "statuses": ["new", "in_progress", "referred", "closed"],
+  "urgencies": ["high", "medium", "low"],
+  "types": ["physical", "sexual", "emotional", "money", "online", "other"],
+  "contactPrefs": ["in_app", "call_back", "no_contact"],
+  "cases": [
+    {"code": "K7Q2M8PX", "pin": "4821", "partner": "legalaid", "backup": "onestop", "channel": "app", "receivedMinutesAgo": 35, "type": "physical", "area": "bole", "urgency": "high", "status": "in_progress", "assigned": "Hana", "contact": "in_app", "under18": false, "words": "[Demo text only. Her words would appear here.]", "openedMinutesAgo": 20, "messages": [{"from": "partner", "staff": "Hana", "minutesAgo": 10, "am": "ሰላም። ሪፖርትሽን አግኝተናል። ነፃ የሕግ ምክር ልንሰጥሽ እንችላለን። መቼ ብንደውል ይመችሻል?", "en": "Hello. We received your report. We can give you free legal advice. When is a safe time to call?"}], "notes": "Asked for a safe time to call."},
+    {"code": "R3LD2WQA", "pin": "1111", "partner": "legalaid", "backup": "onestop", "channel": "app", "receivedMinutesAgo": 90, "type": "sexual", "area": "kirkos", "urgency": "high", "status": "new", "assigned": null, "contact": "call_back", "callbackTime": "evening", "under18": false, "words": "[Demo text only.]", "messages": [], "notes": ""},
+    {"code": "T9VB6KNE", "pin": "2222", "partner": "legalaid", "backup": "onestop", "channel": "app", "receivedMinutesAgo": 1440, "type": "emotional", "area": "yeka", "urgency": "medium", "status": "in_progress", "assigned": "Meron", "contact": "in_app", "under18": false, "words": "[Demo text only.]", "messages": [], "notes": ""},
+    {"code": "P4HC7JZU", "pin": "3333", "partner": "legalaid", "backup": "onestop", "channel": "app", "receivedMinutesAgo": 1600, "type": "money", "area": "arada", "urgency": "low", "status": "referred", "assigned": "Hana", "contact": "in_app", "under18": false, "words": "[Demo text only.]", "messages": [], "notes": "Referred to savings group."},
+    {"code": "W2NX5RTY", "pin": "4444", "partner": "legalaid", "backup": "onestop", "channel": "app", "receivedMinutesAgo": 2900, "type": "online", "area": "bole", "urgency": "medium", "status": "new", "assigned": null, "contact": "in_app", "under18": false, "words": "[Demo text only.]", "messages": [], "notes": ""},
+    {"code": "M8QS3DFG", "pin": "5555", "partner": "legalaid", "backup": "onestop", "channel": "app", "receivedMinutesAgo": 5800, "type": "physical", "area": "lideta", "urgency": "low", "status": "closed", "assigned": "Meron", "contact": "no_contact", "under18": false, "words": "[Demo text only.]", "messages": [], "notes": ""},
+    {"code": "A1BC2DEF", "pin": "6666", "partner": "onestop", "backup": "legalaid", "channel": "app", "receivedMinutesAgo": 60, "type": "sexual", "area": "bole", "urgency": "high", "status": "new", "assigned": null, "contact": "call_back", "callbackTime": "afternoon", "under18": true, "words": "[Demo text only.]", "messages": [], "notes": ""},
+    {"code": "G7HJ8KLM", "pin": "7777", "partner": "onestop", "backup": "legalaid", "channel": "app", "receivedMinutesAgo": 300, "type": "physical", "area": "yeka", "urgency": "high", "status": "in_progress", "assigned": "Sara", "contact": "in_app", "under18": false, "words": "[Demo text only.]", "messages": [], "notes": ""},
+    {"code": "N5PQ6RST", "pin": "8888", "partner": "onestop", "backup": "legalaid", "channel": "app", "receivedMinutesAgo": 2000, "type": "emotional", "area": "arada", "urgency": "medium", "status": "referred", "assigned": "Tigist", "contact": "in_app", "under18": false, "words": "[Demo text only.]", "messages": [], "notes": ""},
+    {"code": "USSD-0412", "pin": null, "partner": "onestop", "backup": "legalaid", "channel": "ussd", "receivedMinutesAgo": 120, "type": null, "area": "kirkos", "urgency": "medium", "status": "new", "assigned": null, "contact": "call_back", "callbackTime": "morning", "safeWord": "ዳቦ", "under18": false, "words": "", "messages": [], "notes": "USSD call-back request. No details asked by design."},
+    {"code": "Z9XY8WVU", "pin": "9999", "partner": "policedesk", "backup": "onestop", "channel": "app", "receivedMinutesAgo": 45, "type": "physical", "area": "kirkos", "urgency": "high", "status": "new", "assigned": null, "contact": "in_app", "under18": false, "words": "[Demo text only.]", "messages": [], "notes": ""},
+    {"code": "B4CD5EFG", "pin": "1212", "partner": "policedesk", "backup": "legalaid", "channel": "app", "receivedMinutesAgo": 3000, "type": "online", "area": "bole", "urgency": "low", "status": "closed", "assigned": "Officer Almaz", "contact": "no_contact", "under18": false, "words": "[Demo text only.]", "messages": [], "notes": ""}
+  ],
+  "typeLabels": {
+    "physical": {"am": "አካላዊ", "en": "Physical"}, "sexual": {"am": "ወሲባዊ", "en": "Sexual"}, "emotional": {"am": "ስሜታዊ", "en": "Emotional"},
+    "money": {"am": "ገንዘብ", "en": "Money"}, "online": {"am": "በኢንተርኔት", "en": "Online"}, "other": {"am": "ሌላ", "en": "Other"}
+  },
+  "statusLabels": {
+    "new": {"am": "አዲስ", "en": "New"}, "in_progress": {"am": "በሂደት ላይ", "en": "In progress"},
+    "referred": {"am": "ተላልፏል", "en": "Referred"}, "closed": {"am": "ተዘግቷል", "en": "Closed"}
+  },
+  "trustedContactsDemo": [
+    {"name": "አክስቴ ቲ", "nameEn": "Aunt T", "message": {"am": "ዳቦ ታመጪልኛለሽ?", "en": "Can you bring the bread?"}, "means": {"am": "አሁኑኑ ነዪ", "en": "Come now"}},
+    {"name": "ሰላም (ጂም)", "nameEn": "Selam (gym)", "message": {"am": "እርዳታ እፈልጋለሁ፣ እባክሽ ነዪ።", "en": "I need help, please come."}, "means": null}
+  ]
+}

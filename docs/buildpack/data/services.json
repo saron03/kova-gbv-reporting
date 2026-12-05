@@ -1,0 +1,101 @@
+{
+  "_note": "Directory for the demo. Entries with \"verified\": true are real numbers the team checked. Entries with \"demo\": true are FICTIONAL sample services for the demo only. Never add real survivor data.",
+  "areas": [
+    {"id": "bole", "am": "ቦሌ", "en": "Bole"},
+    {"id": "kirkos", "am": "ቂርቆስ", "en": "Kirkos"},
+    {"id": "yeka", "am": "የካ", "en": "Yeka"},
+    {"id": "arada", "am": "አራዳ", "en": "Arada"},
+    {"id": "lideta", "am": "ልደታ", "en": "Lideta"}
+  ],
+  "categories": [
+    {"id": "medical", "am": "ሕክምና", "en": "Medical"},
+    {"id": "legal", "am": "ሕግ", "en": "Legal"},
+    {"id": "counselling", "am": "ምክር", "en": "Counselling"},
+    {"id": "shelter", "am": "መጠለያ", "en": "Shelter"},
+    {"id": "children", "am": "ልጆች", "en": "Children"},
+    {"id": "pregnancy", "am": "እርግዝና", "en": "Pregnancy"},
+    {"id": "money", "am": "ገንዘብ", "en": "Money"},
+    {"id": "police", "am": "ፖሊስ", "en": "Police"}
+  ],
+  "services": [
+    {
+      "id": "police-991", "verified": true, "demo": false, "phone": "991",
+      "categories": ["police"], "area": "all",
+      "name": {"am": "ፖሊስ (የአደጋ ጊዜ)", "en": "Police (emergency)"},
+      "desc": {"am": "በአደጋ ጊዜ ወዲያውኑ ደውዪ", "en": "Call right away in an emergency"},
+      "free": true, "hours": {"am": "24 ሰዓት", "en": "24 h"}, "bring": {"am": "", "en": ""}
+    },
+    {
+      "id": "hotline-7711", "verified": true, "demo": false, "phone": "7711",
+      "categories": ["legal", "counselling"], "area": "all",
+      "name": {"am": "7711 የጾታዊ ጥቃት መስመር", "en": "7711 GBV helpline"},
+      "desc": {"am": "ነፃ የስልክ መስመር፤ የሕግ ባለሙያዎች ይመልሳሉ (የኢትዮጵያ ሴቶች ሕግ ባለሙያዎች ማኅበር እና ኢትዮ ቴሌኮም)", "en": "Free phone line answered by lawyers (EWLA and Ethio Telecom)"},
+      "languages": {"am": "አማርኛ፣ አፋን ኦሮሞ፣ ትግርኛ", "en": "Amharic, Afaan Oromo, Tigrinya"},
+      "free": true, "hours": {"am": "በስልክ", "en": "By phone"}, "bring": {"am": "", "en": ""}
+    },
+    {
+      "id": "ewla-office", "verified": true, "demo": false, "phone": "+251 11 550 8394",
+      "categories": ["legal"], "area": "all",
+      "name": {"am": "የኢትዮጵያ ሴቶች ሕግ ባለሙያዎች ማኅበር (EWLA)", "en": "Ethiopian Women Lawyers Association (EWLA)"},
+      "desc": {"am": "ነፃ የሕግ ምክርና ድጋፍ", "en": "Free legal advice and support"},
+      "free": true, "hours": {"am": "የሥራ ቀናት", "en": "Working days"}, "bring": {"am": "", "en": ""}
+    },
+    {
+      "id": "sample-onestop", "verified": false, "demo": true, "partner": "onestop", "phone": "",
+      "categories": ["medical", "counselling", "children", "pregnancy"], "area": "bole", "distance_km": 2,
+      "name": {"am": "ናሙና የተቀናጀ አገልግሎት ማዕከል", "en": "Sample One-Stop Centre"},
+      "desc": {"am": "ሕክምና፣ የሕክምና ማስረጃ፣ ምክርና የፖሊስ ድጋፍ በአንድ ቦታ", "en": "Medical care, medical certificate, counselling and police support in one place"},
+      "free": true, "hours": {"am": "24 ሰዓት ክፍት", "en": "Open 24 h"}, "bring": {"am": "ምንም ማምጣት አያስፈልግም", "en": "Bring nothing"},
+      "assault72": true
+    },
+    {
+      "id": "sample-legalaid", "verified": false, "demo": true, "partner": "legalaid", "phone": "",
+      "categories": ["legal"], "area": "bole", "distance_km": 3,
+      "name": {"am": "ናሙና የሕግ እርዳታ ማዕከል", "en": "Sample Legal Aid Centre"},
+      "desc": {"am": "ነፃ የሕግ ምክር፤ ወደ ፖሊስና ፍርድ ቤት አብሮ መሄድ", "en": "Free legal advice; can go with you to the police and court"},
+      "free": true, "hours": {"am": "ሰኞ–ቅዳሜ ከ2:30–11:30", "en": "Mon–Sat 8:30–5:30"}, "bring": {"am": "ምንም ማምጣት አያስፈልግም", "en": "Bring nothing"}
+    },
+    {
+      "id": "sample-policedesk", "verified": false, "demo": true, "partner": "policedesk", "phone": "",
+      "categories": ["police"], "area": "kirkos", "distance_km": 4,
+      "name": {"am": "ናሙና የሴቶችና ሕፃናት ፖሊስ ዴስክ", "en": "Sample Women & Children Police Desk"},
+      "desc": {"am": "ሪፖርት መቀበልና ጥበቃ", "en": "Takes reports and arranges protection"},
+      "free": true, "hours": {"am": "24 ሰዓት", "en": "24 h"}, "bring": {"am": "መታወቂያ ካለሽ", "en": "ID if you have one"}
+    },
+    {
+      "id": "sample-counselling", "verified": false, "demo": true, "phone": "",
+      "categories": ["counselling"], "area": "yeka", "distance_km": 5,
+      "name": {"am": "ናሙና የምክር አገልግሎት ማዕከል", "en": "Sample Counselling Centre"},
+      "desc": {"am": "ከአማካሪ ጋር በሚስጥር ተነጋገሪ", "en": "Talk privately with a counsellor"},
+      "free": true, "hours": {"am": "ሰኞ–ዓርብ", "en": "Mon–Fri"}, "bring": {"am": "ምንም ማምጣት አያስፈልግም", "en": "Bring nothing"}
+    },
+    {
+      "id": "sample-health", "verified": false, "demo": true, "phone": "",
+      "categories": ["medical", "pregnancy"], "area": "bole", "distance_km": 3,
+      "name": {"am": "ናሙና ጤና ጣቢያ", "en": "Sample Health Centre"},
+      "desc": {"am": "ሕክምናና የእርግዝና ክትትል", "en": "Medical care and antenatal check-ups"},
+      "free": true, "hours": {"am": "ሰኞ–ቅዳሜ", "en": "Mon–Sat"}, "bring": {"am": "መታወቂያ ካለሽ", "en": "ID if you have one"}
+    },
+    {
+      "id": "sample-shelter", "verified": false, "demo": true, "phone": "",
+      "categories": ["shelter", "children"], "area": "arada", "distance_km": 6,
+      "name": {"am": "ናሙና የሴቶች መጠለያ", "en": "Sample Women's Shelter"},
+      "desc": {"am": "ለሴቶችና ከልጆቻቸው ጋር ለሚመጡ እናቶች ጊዜያዊ መጠለያ። አድራሻው ለደህንነት አይታይም፤ በ7711 ወይም በተቀናጀ አገልግሎት ማዕከል በኩል ይላካሉ።", "en": "Temporary shelter for women and mothers with children. The address is hidden for safety; referral through 7711 or a one-stop centre."},
+      "free": true, "hours": {"am": "በሪፈራል", "en": "By referral"}, "bring": {"am": "", "en": ""}, "hide_address": true
+    },
+    {
+      "id": "sample-childprotection", "verified": false, "demo": true, "phone": "",
+      "categories": ["children"], "area": "lideta", "distance_km": 5,
+      "name": {"am": "ናሙና የሕፃናት ጥበቃ ቢሮ", "en": "Sample Child Protection Office"},
+      "desc": {"am": "ከ18 ዓመት በታች ለሆኑ ልጃገረዶች ድጋፍ", "en": "Support for girls under 18"},
+      "free": true, "hours": {"am": "የሥራ ቀናት", "en": "Working days"}, "bring": {"am": "", "en": ""}
+    },
+    {
+      "id": "sample-savings", "verified": false, "demo": true, "phone": "",
+      "categories": ["money"], "area": "yeka", "distance_km": 4,
+      "name": {"am": "ናሙና የሴቶች ቁጠባና ሥልጠና ቡድን", "en": "Sample Women's Savings and Skills Group"},
+      "desc": {"am": "ቁጠባ፣ የሥራ ሥልጠናና አነስተኛ ብድር", "en": "Savings, job training and small loans"},
+      "free": true, "hours": {"am": "ቅዳሜ", "en": "Saturdays"}, "bring": {"am": "", "en": ""}
+    }
+  ]
+}
